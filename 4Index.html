@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>China Car Shop & Accessories</title>
+<meta name="description" content="China Car Shop & Accessories — car accessories, secure PayPal checkout.">
+<style>
+  :root{
+    --accent:#ff6b00;
+    --bg:#ffffff;
+    --text:#111;
+    --muted:#6b6b6b;
+    --card-shadow: 0 8px 30px rgba(17,17,17,0.06);
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+
+  /* Header */
+  header{
+    background:linear-gradient(90deg,var(--accent),#ff8a2b);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:12px 18px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo-svg{width:56px;height:40px;flex:0 0 56px}
+  .brand-title{font-weight:800;font-size:18px;line-height:1}
+  .brand-sub{font-size:12px;opacity:0.95;margin-top:3px}
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{color:#fff;text-decoration:none;font-weight:700;padding:8px 10px;border-radius:8px}
+  .cart-btn{background:rgba(255,255,255,0.12);border:none;color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px}
+  .cart-count{background:#fff;color:var(--accent);padding:2px 8px;border-radius:999px;font-weight:800}
+
+
+  /* Hero */
+  .hero{display:flex;gap:24px;align-items:center;padding:26px 18px;border-bottom:1px solid #f3f3f3}
+  .hero-left{flex:1;max-width:820px}
+  .tagline{color:var(--accent);font-weight:700;font-size:13px}
+  .hero-left h1{margin:8px 0 12px;font-size:26px}
+  .lead{color:var(--muted);margin:0 0 16px}
+  .cta{display:flex;gap:12px}
+  .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:800;text-decoration:none}
+  .btn.secondary{background:#111;color:#fff}
+  .hero-right{width:320px}
+  .hero-card{background:#fff;border-radius:12px;box-shadow:var(--card-shadow);padding:12px;text-align:left}
+  .hero-card img{width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+
+
+  /* Products grid */
+  .container{padding:24px 18px}
+  .section-title{color:var(--accent);text-align:center;margin:6px 0 18px;font-weight:800}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+    align-items:stretch;
+  }
+  .product{
+    border-radius:12px;background:#fff;padding:12px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;
+  }
+  .product img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+  .product h3{margin:0 0 6px;font-size:16px}
+  .product p.small{color:var(--muted);margin:0 0 8px;font-size:13px}
+  .price{font-weight:800;color:var(--accent);font-size:16px;margin-bottom:8px}
+  .product-controls{display:flex;gap:8px;align-items:center;margin-top:auto;flex-wrap:wrap}
+  .qty{display:flex;gap:6px;align-items:center}
+  .qty input[type=number]{width:64px;padding:6px;border-radius:8px;border:1px solid #e5e5e5;text-align:center}
+
+
+  /* Cart drawer */
+  #cartDrawer{
+    position:fixed;right:0;top:0;height:100vh;width:420px;background:#fff;box-shadow:-20px 0 60px rgba(0,0,0,0.12);
+    transform:translateX(120%);transition:transform .28s ease-in-out;z-index:2000;padding:18px;display:flex;flex-direction:column;
+    border-left:1px solid #f3f3f3;
+  }
+  #cartDrawer.open{transform:translateX(0)}
+  #cartDrawer h3{color:var(--accent);margin:0 0 12px}
+  .cart-items{flex:1;overflow:auto;padding-right:6px}
+  .cart-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #eee}
+  .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+  .cart-item .meta{flex:1}
+  .cart-item .meta .name{font-weight:700}
+  .cart-item .meta .meta-small{color:var(--muted);font-size:13px;margin-top:6px}
+  .cart-item .controls{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .cart-summary{border-top:1px solid #f1f1f1;padding-top:12px;margin-top:12px}
+  .summary-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .paypal-hint{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+
+
+  /* Footer */
+  footer{padding:20px;text-align:center;color:var(--muted);border-top:1px solid #f6f6f6;margin-top:28px}
+  a.inline{color:var(--accent);font-weight:700;text-decoration:none}
+
+
+  @media (max-width:920px){
+    #cartDrawer{width:100%;height:72vh}
+    .hero{flex-direction:column;align-items:stretch}
+    .hero-right{width:100%}
+  }
+</style>
+</head>
+<body>
+
+
+  <header>
+    <div class="brand">
+      <!-- Graphic SVG logo -->
+      <svg class="logo-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="China Car Shop logo">
+        <path d="M6 48 C14 30, 36 24, 60 24 C84 24, 104 32, 114 48 L114 60 C104 58,96 58,90 58 C86 58,82 62,74 62 C66 62,60 58,54 58 C46 58,38 62,30 62 C22 62,14 58,6 60 Z" stroke="#ff6b00" stroke-width="4" fill="rgba(255,107,0,0.06)"/>
+        <circle cx="30" cy="62" r="5.6" fill="#111" stroke="#ff6b00" stroke-width="2"/>
+        <circle cx="90" cy="62" r="5.6" fill="#111" stroke="#ff6b00" stroke-width="2"/>
+      </svg>
+      <div>
+        <div class="brand-title">China Car Shop</div>
+        <div class="brand-sub">Car accessories & shop services</div>
+      </div>
+    </div>
+
+
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#payment">Payment</a>
+      <a href="#contact">Contact</a>
+      <button class="cart-btn" onclick="toggleCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="tagline">Fast shipping • Secure PayPal</div>
+      <h1>China Car Shop & Accessories</h1>
+      <p class="lead">Your one-stop shop for quality car accessories and maintenance supplies — fast shipping and trusted products.</p>
+      <div class="cta">
+        <a class="btn" href="#products">Shop All Products</a>
+        <a class="btn secondary" href="#contact">Get a Quote</a>
+      </div>
+    </div>
+
+
+    <div class="hero-right">
+      <div class="hero-card" aria-hidden="true">
+        <img src="https://m.media-amazon.com/images/I/81VZOk3oCIL._AC_SL1500_.jpg" alt="Featured product - Premium Seat Cover">
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px">Featured: Premium Seat Covers</div>
+        <div style="color:var(--muted);font-size:13px">Protects your seats and gives a refined look — universal fit.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT (kept from your base) -->
+  <section style="padding:18px">
+    <div style="max-width:900px;margin:auto">
+      <h2>About Us</h2>
+      <p>China Car Shop & Accessories supplies affordable, reliable car accessories and provides basic car shop needs — from seat covers and floor mats to bulbs, wipers, and more. We source popular items and ship across the country. Have a special request? Contact us through email or call — we're happy to help.</p>
+    </div>
+  </section>
+
+
+  <!-- PRODUCTS -->
+  <main class="container" id="products">
+    <h2 class="section-title">Popular Products</h2>
+    <div class="grid" id="productGrid" aria-live="polite"></div>
+  </main>
+
+
+  <!-- PAYMENT INFO -->
+  <section style="padding:18px 24px" id="payment">
+    <h2 style="color:var(--accent);margin:0 0 6px">Payment</h2>
+    <p style="color:var(--muted);margin:6px 0">We accept PayPal. Payments go to <strong>callsrhenna@gmail.com</strong>. Shipping is <strong>$15</strong> per item and added automatically at checkout.</p>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding:18px">
+    <div style="max-width:900px;margin:auto">
+      <h2>Contact Us</h2>
+      <p>Email: <a class="inline" href="mailto:callsrhenna@gmail.com">callsrhenna@gmail.com</a></p>
+      <p>Phone: +63 (add your number)</p>
+    </div>
+  </section>
+
+
+  <footer>
+    © 2025 China Car Shop & Accessories — Email: <a class="inline" href="mailto:callsrhenna@gmail.com">callsrhenna@gmail.com</a>
+  </footer>
+
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" aria-hidden="true" style="display:flex;flex-direction:column">
+    <button style="float:right;background:transparent;border:none;font-size:20px;cursor:pointer" onclick="toggleCart()">✕</button>
+    <h3>Your Cart</h3>
+    <div class="cart-items" id="cartItems" aria-live="polite"></div>
+
+
+    <div class="cart-summary" role="status">
+      <div class="summary-row" style="display:flex;justify-content:space-between"><div>Items</div><div id="summaryItems">0</div></div>
+      <div class="summary-row" style="display:flex;justify-content:space-between"><div>Items Total</div><div id="summarySubtotal">$0.00</div></div>
+      <div class="summary-row" style="display:flex;justify-content:space-between"><div>Shipping ($15 × items)</div><div id="summaryShipping">$0.00</div></div>
+      <div class="summary-row" style="display:flex;justify-content:space-between;font-weight:800;font-size:18px"><div>Total</div><div id="summaryTotal">$0.00</div></div>
+
+
+      <div style="margin-top:12px">
+        <div class="paypal-hint">Checkout opens PayPal and sends the order details to <strong>callsrhenna@gmail.com</strong>.</div>
+        <a id="checkoutBtn" class="btn" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px">Checkout with PayPal</a>
+      </div>
+    </div>
+  </aside>
+
+
+<script>
+/* -----------------------
+   Product list (12 products)
+   - Each item: id, name, price (USD), img, desc
+   - Images chosen from public product-style URLs
+------------------------ */
+const PRODUCTS = [
+  { id:'p1', name:'Premium Seat Cover', price:25.00, img:'https://m.media-amazon.com/images/I/81VZOk3oCIL._AC_SL1500_.jpg', desc:'Universal fit, durable material.' },
+  { id:'p2', name:'All-Weather Floor Mats', price:30.00, img:'https://m.media-amazon.com/images/I/81vPRr9p0uL._AC_SL1500_.jpg', desc:'Custom-fit, waterproof rubber.' },
+  { id:'p3', name:'LED Headlight Bulb (Pair)', price:18.50, img:'https://m.media-amazon.com/images/I/71C0kKcgK9L._AC_SL1500_.jpg', desc:'Bright & energy-efficient.' },
+  { id:'p4', name:'Car Phone Holder', price:12.99, img:'https://m.media-amazon.com/images/I/71q3aZbH46L._AC_SL1500_.jpg', desc:'360° adjustable mount.' },
+  { id:'p5', name:'Leather Steering Wheel Cover', price:22.00, img:'https://m.media-amazon.com/images/I/81XQjrxONUL._AC_SL1500_.jpg', desc:'Premium leather feel.' },
+  { id:'p6', name:'Portable Car Vacuum Cleaner', price:45.00, img:'https://m.media-amazon.com/images/I/71P8U0EoXhL._AC_SL1500_.jpg', desc:'Powerful suction.' },
+  { id:'p7', name:'Car Dash Cam', price:59.00, img:'https://m.media-amazon.com/images/I/61FKCdc21oL._AC_SL1500_.jpg', desc:'Full HD, night vision.' },
+  { id:'p8', name:'Digital Tire Pressure Gauge', price:15.00, img:'https://m.media-amazon.com/images/I/71t7DjH3AQL._AC_SL1500_.jpg', desc:'Accurate & portable.' },
+  { id:'p9', name:'Magnetic Phone Mount (Vent)', price:9.99, img:'https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?q=80&w=800&auto=format&fit=crop', desc:'Easy mount for vent.' },
+  { id:'p10', name:'USB Car Charger (Dual)', price:11.50, img:'https://images.unsplash.com/photo-1606813909226-6d0f2ae3b9b2?q=80&w=800&auto=format&fit=crop', desc:'Dual USB quick charge.' },
+  { id:'p11', name:'Car Air Freshener (Pack)', price:7.50, img:'https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop', desc:'Long-lasting fragrance.' },
+  { id:'p12', name:'Trunk Organizer', price:19.99, img:'https://images.unsplash.com/photo-1560193474-6a6e7a0b0b88?q=80&w=800&auto=format&fit=crop', desc:'Keeps items organized.' },
+];
+
+
+const SHIPPING_PER_ITEM = 15.00; // $15 shipping per item
+const PAYPAL_ME_BASE = "https://www.paypal.com/paypalme/callsrhenna/"; // paypal.me with email alias
+const SELLER_EMAIL = "callsrhenna@gmail.com";
+
+
+/* Render product cards */
+const grid = document.getElementById('productGrid');
+function renderProducts(){
+  PRODUCTS.forEach((p)=>{
+    const wrapper = document.createElement('div');
+    wrapper.className = 'product';
+    wrapper.innerHTML = `
+      <img src="${p.img}" alt="${escapeHtml(p.name)}">
+      <h3>${escapeHtml(p.name)}</h3>
+      <p class="small">${escapeHtml(p.desc)}</p>
+      <div class="price">$${p.price.toFixed(2)}</div>
+      <div class="product-controls">
+        <div class="qty"><label style="font-size:13px;color:var(--muted);margin-right:6px">Qty</label>
+          <input type="number" id="qty-${p.id}" min="1" value="1" aria-label="Quantity for ${escapeHtml(p.name)}">
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn secondary" onclick="addToCart('${p.id}')">Add to Cart</button>
+          <button class="btn" onclick="buyNow('${p.id}')">Buy Now</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(wrapper);
+  });
+}
+function escapeHtml(text){ return String(text).replace(/[&<>"']/g, (m)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+
+/* Cart data */
+let cart = []; // items: {id,name,price,qty,img}
+
+
+/* Add to cart */
+function addToCart(productId){
+  const product = PRODUCTS.find(p=>p.id===productId);
+  if(!product) return;
+  const qtyEl = document.getElementById('qty-'+productId);
+  let qty = parseInt(qtyEl?.value || 1, 10);
+  if(isNaN(qty) || qty < 1) qty = 1;
+  const existing = cart.find(i=>i.id===productId);
+  if(existing) existing.qty += qty;
+  else cart.push({ id: product.id, name: product.name, price: product.price, qty: qty, img: product.img });
+  updateCart();
+  toggleCart(true); // open cart
+}
+
+
+/* Buy Now (single-product checkout) */
+function buyNow(productId){
+  const product = PRODUCTS.find(p=>p.id===productId);
+  if(!product) return;
+  const qtyEl = document.getElementById('qty-'+productId);
+  let qty = parseInt(qtyEl?.value || 1, 10);
+  if(isNaN(qty) || qty < 1) qty = 1;
+  // build direct PayPal link for this product (price * qty + shipping per item)
+  const subtotal = +(product.price * qty).toFixed(2);
+  const shipping = +(SHIPPING_PER_ITEM * qty).toFixed(2);
+  const total = +(subtotal + shipping).toFixed(2);
+  const subject = encodeURIComponent('Order from China Car Shop');
+  const body = encodeURIComponent(`Order details:\n${qty} × ${product.name} ($${product.price.toFixed(2)} each)\nShipping: $${shipping.toFixed(2)}\nTotal: $${total.toFixed(2)}\n\nBuyer contact:`);
+  // Open PayPal.me with the total; buyer can add a note as well
+  const url = PAYPAL_ME_BASE + total.toFixed(2) + `?subject=${subject}&body=${body}`;
+  window.open(url, '_blank');
+}
+
+
+/* Update cart UI and checkout link */
+function updateCart(){
+  const itemsContainer = document.getElementById('cartItems');
+  itemsContainer.innerHTML = '';
+  let subtotal = 0;
+  let itemCount = 0;
+  cart.forEach((it, idx) => {
+    itemCount += it.qty;
+    subtotal += it.qty * it.price;
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <img src="${it.img}" alt="${escapeHtml(it.name)}">
+      <div class="meta">
+        <div class="name">${escapeHtml(it.name)}</div>
+        <div class="meta-small">$${it.price.toFixed(2)} × ${it.qty} = $${(it.price*it.qty).toFixed(2)}</div>
+      </div>
+      <div class="controls">
+        <div style="display:flex;gap:6px;align-items:center">
+          <input type="number" min="1" value="${it.qty}" style="width:64px;padding:6px;border-radius:8px;border:1px solid #e5e5e5" onchange="changeQty(${idx}, this.value)">
+          <button class="btn secondary" onclick="removeFromCart(${idx})">Remove</button>
+        </div>
+      </div>
+    `;
+    itemsContainer.appendChild(div);
+  });
+
+
+  const shipping = +(itemCount * SHIPPING_PER_ITEM).toFixed(2);
+  const total = +(subtotal + shipping).toFixed(2);
+
+
+  document.getElementById('cartCount').textContent = itemCount;
+  document.getElementById('summaryItems').textContent = itemCount;
+  document.getElementById('summarySubtotal').textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById('summaryShipping').textContent = `$${shipping.toFixed(2)}`;
+  document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+
+
+  // Prepare order text
+  const orderLines = cart.map(it => `${it.qty}× ${it.name} ($${it.price.toFixed(2)})`).join("\n");
+  const subject = encodeURIComponent('Order from China Car Shop');
+  const body = encodeURIComponent(`Order details:\n${orderLines}\n\nShipping: $${shipping.toFixed(2)}\nTotal: $${total.toFixed(2)}\n\nBuyer contact:`);
+
+
+  // Set checkout button to PayPal.me total
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  checkoutBtn.href = PAYPAL_ME_BASE + total.toFixed(2) + `?subject=${subject}&body=${body}`;
+
+
+  // If cart empty, show placeholder and reset link
+  if(cart.length === 0){
+    itemsContainer.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:18px">Your cart is empty. Add products to get started.</p>`;
+    checkoutBtn.href = PAYPAL_ME_BASE + "0.00";
+  }
+}
+
+
+/* Change quantity in cart */
+function changeQty(index, newVal){
+  newVal = parseInt(newVal, 10);
+  if(isNaN(newVal) || newVal < 1) newVal = 1;
+  cart[index].qty = newVal;
+  updateCart();
+}
+
+
+/* Remove item */
+function removeFromCart(index){
+  cart.splice(index,1);
+  updateCart();
+}
+
+
+/* Toggle cart drawer */
+function toggleCart(forceOpen = false){
+  const drawer = document.getElementById('cartDrawer');
+  if(forceOpen) drawer.classList.add('open');
+  else drawer.classList.toggle('open');
+  drawer.setAttribute('aria-hidden', !drawer.classList.contains('open'));
+}
+
+
+/* Initialize */
+(function init(){
+  renderProducts();
+  updateCart();
+})();
+
+
+/* Render products (declared earlier) */
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  PRODUCTS.forEach(p=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'product';
+    wrap.innerHTML = `
+      <img src="${p.img}" alt="${escapeHtml(p.name)}">
+      <h3>${escapeHtml(p.name)}</h3>
+      <p class="small">${escapeHtml(p.desc)}</p>
+      <div class="price">$${p.price.toFixed(2)}</div>
+      <div class="product-controls">
+        <div class="qty"><label style="font-size:13px;color:var(--muted);margin-right:6px">Qty</label>
+          <input type="number" id="qty-${p.id}" min="1" value="1" aria-label="Quantity for ${escapeHtml(p.name)}">
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn secondary" onclick="addToCart('${p.id}')">Add to Cart</button>
+          <button class="btn" onclick="buyNow('${p.id}')">Buy Now</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(wrap);
+  });
+}
+
+
+/* Expose certain functions to global scope for inline handlers */
+window.addToCart = addToCart;
+window.buyNow = buyNow;
+window.toggleCart = toggleCart;
+window.changeQty = changeQty;
+window.removeFromCart = removeFromCart;
+
+
+</script>
+</body>
+</html>
